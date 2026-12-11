@@ -11,9 +11,21 @@ import {
   Trash2,
   ExternalLink,
   ArrowLeft,
+  SlidersHorizontal,
+  BookOpen,
+  Info,
+  Mic,
+  PenLine,
+  Volume2,
+  BookmarkCheck,
+  ShieldCheck,
+  Sparkles,
+  ArrowRight,
 } from "lucide-react";
 import { AppMode, FontFamilyOption, FontSizeOption, UserTypographySettings } from "../types";
 import { getCustomApiKey, setCustomApiKey } from "../utils/apiKey";
+
+type SettingsTab = "settings" | "guide" | "about";
 
 interface SettingsViewProps {
   settings: UserTypographySettings;
@@ -28,6 +40,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onResetSettings,
   onNavigate,
 }) => {
+  const [activeTab, setActiveTab] = useState<SettingsTab>("settings");
   const [customKeyInput, setCustomKeyInput] = useState(() => getCustomApiKey());
   const [activeKey, setActiveKey] = useState(() => getCustomApiKey());
   const [showKey, setShowKey] = useState(false);
@@ -144,6 +157,59 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const currentFontObj = fontFamilies.find((f) => f.id === settings.fontFamily) || fontFamilies[0];
   const currentSizeObj = fontSizes.find((s) => s.id === settings.fontSize) || fontSizes[1];
 
+  const tabs: { id: SettingsTab; label: string; icon: React.ReactNode }[] = [
+    {
+      id: "settings",
+      label: "Display & API",
+      icon: <SlidersHorizontal className="w-3.5 h-3.5" />,
+    },
+    {
+      id: "guide",
+      label: "How to Use",
+      icon: <BookOpen className="w-3.5 h-3.5" />,
+    },
+    {
+      id: "about",
+      label: "About Us",
+      icon: <Info className="w-3.5 h-3.5" />,
+    },
+  ];
+
+  const usageSteps = [
+    {
+      step: "01",
+      title: "Practice Speech & Pronunciation",
+      icon: <Mic className="w-4 h-4 text-[#4942D4]" />,
+      accentBg: "bg-[#EEF0FF]",
+      description:
+        "Open the Speech tab, pick a guided pronunciation drill or speak freely, record up to 60 seconds (or upload an audio file), and tap Analyze Speech. You'll receive clarity, pronunciation, and grammar scores along with IPA phonetics and mouth-position tips.",
+    },
+    {
+      step: "02",
+      title: "Review Your Writing",
+      icon: <PenLine className="w-4 h-4 text-[#0284C7]" />,
+      accentBg: "bg-[#E0F2FE]",
+      description:
+        "Switch to the Writing tab and choose Quick Check, Paragraph, or Essay mode. Paste your text to get CEFR level estimates, grammar & collocation fixes, Casual/Professional/Academic rewrites, and vocabulary upgrades.",
+    },
+    {
+      step: "03",
+      title: "Explore Sound Lab & Audio Modeling",
+      icon: <Volume2 className="w-4 h-4 text-[#E11D48]" />,
+      accentBg: "bg-[#FFE4E6]",
+      description:
+        "Use Sound Lab to study tricky English consonants and vowels (/θ/, /ð/, /r/ vs /l/, vowel length). Tap words or Listen buttons anywhere in the app to hear slow, clear pronunciation modeling.",
+    },
+    {
+      step: "04",
+      title: "Save Notes & Track Progress",
+      icon: <BookmarkCheck className="w-4 h-4 text-amber-600" />,
+      accentBg: "bg-amber-50",
+      description:
+        "Save any speech or writing review to your Notes tab so you can revisit tricky words, grammar rules, and practice phrases whenever you want.",
+    },
+  ];
+
   return (
     <div className="max-w-5xl mx-auto py-1 sm:py-4 space-y-3 sm:space-y-4 animate-in fade-in duration-300">
       {/* Minimal Top Bar */}
@@ -157,17 +223,50 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <span>Back to Studio</span>
         </button>
 
-        <button
-          type="button"
-          onClick={onResetSettings}
-          className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-slate-600 hover:text-[#4942D4] bg-white px-2.5 sm:px-3.5 py-1.5 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs cursor-pointer transition-colors"
-        >
-          <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-          <span>Reset defaults</span>
-        </button>
+        {activeTab === "settings" && (
+          <button
+            type="button"
+            onClick={onResetSettings}
+            className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-slate-600 hover:text-[#4942D4] bg-white px-2.5 sm:px-3.5 py-1.5 rounded-lg sm:rounded-xl border border-slate-200/80 shadow-2xs cursor-pointer transition-colors"
+          >
+            <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            <span>Reset defaults</span>
+          </button>
+        )}
       </div>
 
-      {/* Main 2-Column Layout */}
+      {/* Settings Section Tabs */}
+      <div className="flex justify-center sm:justify-start px-0.5 sm:px-1">
+        <div
+          role="tablist"
+          aria-label="Settings sections"
+          className="inline-flex items-center gap-1 p-1 rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-[0_2px_12px_rgba(30,27,94,0.04)] w-full sm:w-auto"
+        >
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+                  isActive
+                    ? "bg-[#4942D4] text-white shadow-[0_2px_10px_rgba(73,66,212,0.24)]"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/75"
+                }`}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* TAB 1: Display & API */}
+      {activeTab === "settings" && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-start">
         {/* Left Column: All Settings in One Cohesive Card */}
         <div className="lg:col-span-8 bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] divide-y divide-slate-100">
@@ -455,6 +554,284 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
       </div>
+      )}
+
+      {/* TAB 2: How to Use */}
+      {activeTab === "guide" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-start">
+          <div className="lg:col-span-8 bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] divide-y divide-slate-100">
+            <div className="p-3.5 sm:p-6">
+              <h1 className="text-lg sm:text-2xl font-serif font-semibold text-slate-900 tracking-tight">
+                How to Use Niyey English
+              </h1>
+              <p className="text-[11px] sm:text-sm text-slate-500 mt-0.5">
+                A quick guide to getting the most out of your pronunciation and writing studio.
+              </p>
+            </div>
+
+            <div className="p-3.5 sm:p-6 space-y-3 sm:space-y-4">
+              {usageSteps.map((item) => (
+                <div
+                  key={item.step}
+                  className="p-3 sm:p-4 rounded-xl bg-slate-50/75 border border-slate-200/70 flex items-start gap-3 sm:gap-3.5"
+                >
+                  <div
+                    className={`w-9 h-9 rounded-xl ${item.accentBg} flex items-center justify-center shrink-0 mt-0.5`}
+                  >
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] sm:text-[11px] font-mono font-semibold text-[#4942D4]">
+                        STEP {item.step}
+                      </span>
+                      <h2 className="text-xs sm:text-sm font-semibold text-slate-900">
+                        {item.title}
+                      </h2>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-3.5 sm:p-6 space-y-2.5">
+              <h2 className="text-xs sm:text-sm font-semibold text-slate-900">
+                Tips for Best Results
+              </h2>
+              <ul className="space-y-1.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed list-disc pl-4">
+                <li>
+                  Record in a quiet room and speak naturally for 5–45 seconds so transcription and
+                  phonetic detection stay sharp.
+                </li>
+                <li>
+                  Tap individual words in pronunciation drills or feedback cards to hear clear
+                  audio modeling.
+                </li>
+                <li>
+                  Try the <span className="font-medium text-slate-800">High Readability</span> or{" "}
+                  <span className="font-medium text-slate-800">Acoustic Mono</span> font in{" "}
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("settings")}
+                    className="text-[#4942D4] font-medium hover:underline cursor-pointer"
+                  >
+                    Display &amp; API
+                  </button>{" "}
+                  for easier IPA reading.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Column: Personal API Key Quick Setup */}
+          <div className="lg:col-span-4 bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4 lg:sticky lg:top-20">
+            <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+              <div className="w-8 h-8 rounded-lg bg-[#EEF0FF] flex items-center justify-center text-[#4942D4]">
+                <KeyRound className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-xs sm:text-sm font-semibold text-slate-900">
+                  Using Your Own API Key
+                </h3>
+                <p className="text-[10px] sm:text-[11px] text-slate-400">
+                  Optional · Free tier via Google AI Studio
+                </p>
+              </div>
+            </div>
+
+            <ol className="space-y-2.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+              <li className="flex items-start gap-2">
+                <span className="font-mono text-[10px] font-semibold text-[#4942D4] bg-[#EEF0FF] px-1.5 py-0.5 rounded-md mt-0.5 shrink-0">
+                  1
+                </span>
+                <span>
+                  Open{" "}
+                  <a
+                    href="https://aistudio.google.com/app/apikey"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#4942D4] font-medium hover:underline inline-flex items-center gap-0.5"
+                  >
+                    Google AI Studio
+                    <ExternalLink className="w-3 h-3" />
+                  </a>{" "}
+                  and create an API key.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-mono text-[10px] font-semibold text-[#4942D4] bg-[#EEF0FF] px-1.5 py-0.5 rounded-md mt-0.5 shrink-0">
+                  2
+                </span>
+                <span>
+                  Switch to the <strong className="text-slate-800">Display &amp; API</strong> tab
+                  and paste your key into the Gemini API Key box.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="font-mono text-[10px] font-semibold text-[#4942D4] bg-[#EEF0FF] px-1.5 py-0.5 rounded-md mt-0.5 shrink-0">
+                  3
+                </span>
+                <span>
+                  Tap <strong className="text-slate-800">Save Key</strong> to verify and start
+                  practicing with your own quota.
+                </span>
+              </li>
+            </ol>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab("settings")}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white text-[11px] sm:text-xs font-medium shadow-[0_2px_10px_rgba(73,66,212,0.24)] transition-colors cursor-pointer"
+            >
+              <span>Go to API Key Setup</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: About Us */}
+      {activeTab === "about" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-start">
+          <div className="lg:col-span-8 bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] divide-y divide-slate-100">
+            {/* Brand Intro */}
+            <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-slate-200/80 shadow-xs p-2 flex items-center justify-center shrink-0">
+                <img
+                  src="/assets/aistudio/Code_Generated_Image_e29f22eb.png"
+                  alt="Niyey English"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <h1 className="text-lg sm:text-2xl font-serif font-semibold text-slate-900 tracking-tight">
+                  About Niyey English
+                </h1>
+                <p className="text-[11px] sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                  Niyey English is an AI-powered ESL and pronunciation coaching studio built to
+                  help learners speak and write English with clarity, natural rhythm, and
+                  confidence.
+                </p>
+              </div>
+            </div>
+
+            {/* Mission & Capabilities */}
+            <div className="p-4 sm:p-6 space-y-3">
+              <h2 className="text-xs sm:text-sm font-semibold text-slate-900">
+                What We Focus On
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/75 border border-slate-200/70 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                    <Sparkles className="w-3.5 h-3.5 text-[#4942D4]" />
+                    <span>Precise IPA &amp; Mouth Guidance</span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    Actionable tongue placement, syllable stress, and minimal-pair drills—not just
+                    generic scores.
+                  </p>
+                </div>
+
+                <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/75 border border-slate-200/70 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                    <Volume2 className="w-3.5 h-3.5 text-[#0284C7]" />
+                    <span>Natural Audio Modeling</span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    Hear articulate pronunciation examples on demand to train your ear alongside
+                    your speaking.
+                  </p>
+                </div>
+
+                <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/75 border border-slate-200/70 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                    <PenLine className="w-3.5 h-3.5 text-[#E11D48]" />
+                    <span>Multi-Register Writing Coach</span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    Learn how to express the same idea naturally across casual, workplace, and
+                    academic English.
+                  </p>
+                </div>
+
+                <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/75 border border-slate-200/70 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Privacy-First Storage</span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    Your custom API key, font preferences, and saved Notes stay locally in your
+                    browser.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Launch */}
+            <div className="p-4 sm:p-6 flex flex-wrap items-center justify-between gap-2.5">
+              <p className="text-[11px] sm:text-xs text-slate-500">
+                Ready to practice? Jump straight back into a session.
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate("speech")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4942D4] hover:bg-[#3B34B8] text-white text-[11px] sm:text-xs font-medium shadow-[0_2px_10px_rgba(73,66,212,0.24)] transition-colors cursor-pointer"
+                >
+                  <Mic className="w-3.5 h-3.5" />
+                  <span>Start Speaking</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("text")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer"
+                >
+                  <PenLine className="w-3.5 h-3.5" />
+                  <span>Practice Writing</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Privacy & Project Info */}
+          <div className="lg:col-span-4 bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-[0_6px_24px_rgba(30,27,94,0.05),0_1px_2px_rgba(15,23,42,0.04)] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4 lg:sticky lg:top-20">
+            <div className="pb-2.5 border-b border-slate-100">
+              <h3 className="text-xs sm:text-sm font-semibold text-slate-900">
+                How Your Data Is Handled
+              </h3>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">
+                Transparent &amp; lightweight
+              </p>
+            </div>
+
+            <div className="space-y-2.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+              <p>
+                No account or sign-up is required. Your saved practice notes and display settings
+                are stored directly in your browser&apos;s{" "}
+                <code className="font-mono text-[10px] sm:text-[11px] text-slate-700">
+                  localStorage
+                </code>
+                .
+              </p>
+              <p>
+                Audio recordings and writing drafts are sent to Google Gemini only when you tap{" "}
+                <strong className="text-slate-800">Analyze</strong> or{" "}
+                <strong className="text-slate-800">Listen</strong>, and are not stored on our
+                servers.
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
+              <span>Niyey English Studio</span>
+              <span className="tabular-nums">© 2026</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
