@@ -1,0 +1,6 @@
+{
+  "name": "Articulate - ESL & Pronunciation Coach",
+  "description": "Expert ESL and pronunciation coach providing precise, constructive feedback, IPA phonetics, audio corrections, and grammar analysis for spoken and written English.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

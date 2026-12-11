@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #f6f8fc;
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --brand-indigo: #4942d4;
+    --brand-indigo-hover: #3b34b8;
+    --brand-sky: #2ea8ff;
+    --brand-rose: #f41d48;
+    --brand-yellow: #fcd31d;
+    --paper-card: #ffffff;
+    --paper-border: #e2e8f0;
+  }
+
+  body {
+    background-color: #f6f8fc;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Fraunces', 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  code, kbd, samp, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Typography Theme Presets */
+.font-theme-editorial {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.font-theme-editorial h1,
+.font-theme-editorial h2,
+.font-theme-editorial h3,
+.font-theme-editorial .font-serif {
+  font-family: "Fraunces", "Newsreader", Georgia, serif !important;
+}
+
+.font-theme-modern {
+  font-family: "Inter", -apple-system, sans-serif !important;
+}
+.font-theme-modern h1,
+.font-theme-modern h2,
+.font-theme-modern h3,
+.font-theme-modern .font-serif,
+.font-theme-modern .font-sans {
+  font-family: "Inter", -apple-system, sans-serif !important;
+}
+
+.font-theme-rounded {
+  font-family: "Outfit", sans-serif !important;
+}
+.font-theme-rounded h1,
+.font-theme-rounded h2,
+.font-theme-rounded h3,
+.font-theme-rounded .font-serif,
+.font-theme-rounded .font-sans {
+  font-family: "Outfit", sans-serif !important;
+}
+
+.font-theme-readability {
+  font-family: "Lexend", sans-serif !important;
+  letter-spacing: 0.015em;
+}
+.font-theme-readability h1,
+.font-theme-readability h2,
+.font-theme-readability h3,
+.font-theme-readability .font-serif,
+.font-theme-readability .font-sans {
+  font-family: "Lexend", sans-serif !important;
+  letter-spacing: 0.015em;
+}
+
+.font-theme-literary {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.font-theme-literary h1,
+.font-theme-literary h2,
+.font-theme-literary h3,
+.font-theme-literary .font-serif {
+  font-family: "Lora", Georgia, serif !important;
+}
+
+.font-theme-monospace {
+  font-family: "JetBrains Mono", monospace !important;
+}
+.font-theme-monospace h1,
+.font-theme-monospace h2,
+.font-theme-monospace h3,
+.font-theme-monospace .font-serif,
+.font-theme-monospace .font-sans {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+/* Font Size Scales (slightly tighter on narrow mobile viewports so UI stays balanced) */
+.font-size-sm {
+  font-size: 0.875rem;
+}
+.font-size-base {
+  font-size: 0.9375rem;
+}
+.font-size-lg {
+  font-size: 1.03rem;
+}
+.font-size-xl {
+  font-size: 1.14rem;
+}
+
+@media (min-width: 640px) {
+  .font-size-sm {
+    font-size: 0.91rem;
+  }
+  .font-size-base {
+    font-size: 1rem;
+  }
+  .font-size-lg {
+    font-size: 1.09rem;
+  }
+  .font-size-xl {
+    font-size: 1.22rem;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle card styling */
+.paper-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(30, 27, 94, 0.03);
+}
+
+.paper-card-hover {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.paper-card-hover:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(30, 27, 94, 0.06);
+}
+
+.sketch-border {
+  border: 1.5px solid #0f172a;
+}
+
+/* Audio visualizer animations */
+@keyframes soundBarDance {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulseRadar {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.8;
+  }
+}
+
+@keyframes ambientWaveFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -80;
+  }
+}
+
+.animate-sound-bar {
+  animation: soundBarDance 1.2s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.animate-pulse-radar {
+  animation: pulseRadar 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-ambient-wave {
+  stroke-dasharray: 8 4;
+  animation: ambientWaveFlow 3s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
