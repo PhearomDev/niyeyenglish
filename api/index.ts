@@ -22,17 +22,13 @@ const getAIClient = (customApiKey?: string) => {
   });
 };
 
+const PRIMARY_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"];
+
 // Resilient generateContent wrapper with automatic retry and model fallback
 async function generateContentWithRetry(ai: GoogleGenAI, params: any) {
-  // Use gemini-2.5-flash as primary for fast, reliable quota availability,
-  // falling back to gemini-3.8-flash and gemini-3.1-flash-lite
-  const preferredModel = params.model || "gemini-2.5-flash";
-  const modelsToTry = [
-    preferredModel,
-    ...(preferredModel !== "gemini-2.5-flash" ? ["gemini-2.5-flash"] : []),
-    "gemini-3.8-flash",
-    "gemini-3.1-flash-lite",
-  ];
+  const preferredModel = params.model || PRIMARY_MODEL;
+  const modelsToTry = Array.from(new Set([preferredModel, ...FALLBACK_MODELS]));
   let lastError: any = null;
 
   for (const model of modelsToTry) {
@@ -97,8 +93,8 @@ export function createApiApp() {
     if (customKey) {
       try {
         const ai = getAIClient(customKey);
-        await ai.models.generateContent({
-          model: "gemini-2.5-flash",
+        await generateContentWithRetry(ai, {
+          model: PRIMARY_MODEL,
           contents: "Respond with the single word: OK",
         });
         return res.json({
@@ -126,7 +122,7 @@ export function createApiApp() {
       status: "ok",
       hasApiKey: Boolean(effectiveKey),
       isCustomKey: false,
-      model: "gemini-2.5-flash",
+      model: PRIMARY_MODEL,
       timestamp: new Date().toISOString(),
     });
   });
@@ -218,7 +214,7 @@ Tasks:
 `;
 
       const response = await generateContentWithRetry(ai, {
-        model: "gemini-2.5-flash",
+        model: PRIMARY_MODEL,
         contents: promptText,
         config: {
           responseMimeType: "application/json",
@@ -353,7 +349,7 @@ Core Coaching Tasks:
 `;
 
       const response = await generateContentWithRetry(ai, {
-        model: "gemini-2.5-flash",
+        model: PRIMARY_MODEL,
         contents: promptText,
         config: {
           responseMimeType: "application/json",
